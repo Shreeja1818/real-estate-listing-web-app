@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Properties — HomeNest</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="index.html">Home<span>Nest</span></a>
+    <a href="index.html">Buy</a>
+    <a href="index.html">Rent</a>
+    <a href="saved.html">❤️ Saved</a>
+    <a href="compare.html" class="active">⚖️ Compare</a>
+    <div style="flex:1"></div>
+    <a href="add-property.html" class="post-btn">+ Post Property FREE</a>
+  </div>
+</header>
+
+<div style="max-width:1280px;margin:auto;padding:22px 16px 60px">
+  <h1>⚖️ Compare Properties</h1>
+  <p style="color:#666;margin:8px 0">Select up to 4 properties from Home page → then come here. Best Value = lowest ₹/sq.ft</p>
+
+  <div id="compareResult" style="margin-top:18px;overflow-x:auto;background:#fff;border-radius:14px;padding:4px"></div>
+
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+    <button onclick="clearComparePage()" style="padding:12px 18px;border-radius:8px;cursor:pointer;border:1px solid #ddd;background:#fff;font-weight:600">Clear Compare</button>
+    <a href="index.html" style="padding:12px 18px;border-radius:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600">← Back to Search</a>
+  </div>
+</div>
+
+<footer class="footer"><b>HomeNest</b><p>Buy • Rent • PG • Plots — Built with HTML, CSS & Vanilla JavaScript</p></footer>
+
+<script src="js/data.js"></script>
+<script>
+// This MUST be after data.js, otherwise allList() is not defined = blank page
+const sel = allList().filter(l => getCompare().includes(l.id));
+const box = document.getElementById("compareResult");
+
+if (sel.length < 2) {
+  box.innerHTML = `<div style="padding:30px;text-align:center">
+    <h3>No properties to compare yet</h3>
+    <p style="color:#666;margin:10px 0">Go to Home → tap <b>⚖️ Compare</b> on any 2 properties → then come back here.</p>
+    <a href="index.html" style="display:inline-block;margin-top:8px;background:var(--orange);color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:700">Browse Properties →</a>
+  </div>`;
+} else {
+  const best = Math.min(...sel.map(psf));
+  box.innerHTML = `<table class="compare-table">
+    <tr><th style="min-width:140px">Feature</th>${sel.map(l=>`<th><img src="${l.images[0]}" style="width:100%;height:100px;object-fit:cover;border-radius:8px"><br>${l.title}<br><small>${l.locality}, ${l.city}</small></th>`).join("")}</tr>
+    <tr><td><b>Price</b></td>${sel.map(l=>`<td><b>${fmt(l.price,l.mode)}</b></td>`).join("")}</tr>
+    <tr><td><b>Price / sq.ft</b></td>${sel.map(l=>`<td>${psf(l).toLocaleString("en-IN")} ${psf(l)===best?'<br>🏆 <b>Best Value</b>':''}</td>`).join("")}</tr>
+    <tr><td><b>Area</b></td>${sel.map(l=>`<td>${l.area} sq.ft</td>`).join("")}</tr>
+    <tr><td><b>BHK / Type</b></td>${sel.map(l=>`<td>${l.bhk?l.bhk+" BHK":"Plot"} • ${l.type}</td>`).join("")}</tr>
+    <tr><td><b>Furnishing</b></td>${sel.map(l=>`<td>${l.furnishing}</td>`).join("")}</tr>
+    <tr><td><b>Facing / Floor</b></td>${sel.map(l=>`<td>${l.facing} • ${l.floor}/${l.totalFloors}</td>`).join("")}</tr>
+    <tr><td><b>Owner</b></td>${sel.map(l=>`<td>${l.ownerType} ${l.verified?"✓ Verified":""}</td>`).join("")}</tr>
+    <tr><td><b>Action</b></td>${sel.map(l=>`<td><a href="property.html?id=${l.id}" style="color:var(--orange);font-weight:700">View Details →</a></td>`).join("")}</tr>
+  </table><p style="padding:12px">🏆 Best Value = Lowest price per sq.ft</p>`;
+}
+function clearComparePage(){ localStorage.setItem("nest:compare","[]"); location.reload(); }
+</script>
+</body>
+</html>

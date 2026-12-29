@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HomeNest — Buy, Rent Property in India</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header class="top"><div class="top-in"><a class="logo" href="index.html">Home<span>Nest</span></a>
+<a href="index.html" class="active">Buy</a><a href="index.html">Rent</a><a href="saved.html">❤️ Saved (<span id="favCount">0</span>)</a><a href="compare.html">⚖️ Compare</a>
+<div style="flex:1"></div><a href="add-property.html" class="post-btn">+ Post Property FREE</a></div></header>
+<div class="hero"><div class="hero-in"><h1>Find a home you'll love to live in</h1><p>Coimbatore • Chennai • Bengaluru • Pune • Kochi — 120 Verified Listings</p>
+<div class="search-wrap"><input id="searchInput" placeholder="Search locality, city, society... e.g. RS Puram" autocomplete="off"><div id="searchDropdown" class="search-dropdown"></div>
+<p style="font-size:13px;opacity:.8;margin-top:8px">Type to see suggestions • Press <b>Enter</b> or tap a suggestion • Works on laptop & phone</p></div></div></div>
+<div class="wrap">
+<aside class="filters"><h3>🔎 Filters</h3>
+<label>Mode</label><select id="modeSel"><option value="all">Buy + Rent</option><option value="rent">For Rent</option><option value="sale">For Buy</option></select>
+<label>City</label><select id="citySel"><option value="">All Cities</option><option>Coimbatore</option><option>Chennai</option><option>Bengaluru</option><option>Pune</option><option>Kochi</option></select>
+<label>Type</label><select id="typeFilter"><option value="">All Types</option><option value="apartment">Apartment</option><option value="villa">Villa / House</option><option value="plot">Plot</option><option value="pg">PG</option></select>
+<label>BHK</label><select id="bhkFilter"><option value="">Any BHK</option><option value="1">1 BHK</option><option value="2">2 BHK</option><option value="3">3 BHK</option><option value="4">4 BHK</option></select>
+<label>Max Budget</label><select id="budgetFilter"><option value="">Any Budget</option><option value="20000">Rent Under ₹20k</option><option value="40000">Rent Under ₹40k</option><option value="6000000">Buy Under ₹60 L</option><option value="10000000">Buy Under ₹1 Cr</option><option value="20000000">Buy Under ₹2 Cr</option></select>
+<label>Furnishing</label><select id="furnFilter"><option value="">Any</option><option>Furnished</option><option>Semi-Furnished</option><option>Unfurnished</option></select>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="verifiedOnly" style="width:auto"> Verified Only</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="ownerOnly" style="width:auto"> Owner Only</label>
+<button onclick="clearAll()" style="width:100%;margin-top:14px;padding:11px;border:1px solid var(--orange);color:var(--orange);background:#fff;border-radius:10px;font-weight:700;cursor:pointer">Clear All Filters</button></aside>
+<main class="results"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px"><b id="count"></b><select id="sortBy"><option value="newest">Sort: Newest</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="area">Area: High to Low</option><option value="psf">Price/sq.ft: Low to High</option></select></div>
+<div id="results" class="grid"></div>
+<div id="empty" class="hidden" style="background:#fff;padding:40px;text-align:center;border-radius:14px"><h3>No homes found 😔</h3><p>Try widening budget or clearing filters.</p><button onclick="clearAll()" style="margin-top:12px;background:var(--orange);color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer">Clear All Filters</button></div>
+<div id="pagination" style="display:flex;gap:8px;justify-content:center;margin:24px 0;flex-wrap:wrap"></div></main></div>
+<div id="compareBar" class="compare-bar" style="display:none">
+  <span id="compareThumbs"></span>
+  <span id="compareText"></span>
+  <a href="compare.html" style="background:var(--orange);color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none">Compare Now →</a>
+  <button onclick="clearCompare()" style="background:#fff;color:#111">Clear</button>
+  <button onclick="hideCompareBar()" style="background:transparent;color:#fff;border:1px solid #fff">✕ Hide</button>
+</div>
+<footer class="footer"><b>HomeNest</b><p>Buy • Rent • PG • Plots — Built with HTML, CSS & Vanilla JavaScript • 120 Listings</p><p>For verification: GitHub + Netlify / Vercel live link</p></footer>
+<script src="js/data.js"></script><script src="js/app.js"></script></body></html>

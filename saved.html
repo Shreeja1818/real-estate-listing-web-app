@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saved Properties — HomeNest</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="index.html">Home<span>Nest</span></a>
+    <a href="index.html">Buy</a>
+    <a href="index.html">Rent</a>
+    <a href="saved.html" class="active">❤️ Saved</a>
+    <a href="compare.html">⚖️ Compare</a>
+    <div style="flex:1"></div>
+    <a href="add-property.html" class="post-btn">+ Post Property FREE</a>
+  </div>
+</header>
+
+<div style="max-width:1280px;margin:auto;padding:22px 16px 60px">
+  <h1>❤️ Saved Properties</h1>
+  <p id="savedCount" style="color:#666;margin:8px 0"></p>
+
+  <div id="savedGrid" class="grid"></div>
+
+  <div id="savedEmpty" class="hidden" style="background:#fff;padding:40px;text-align:center;border-radius:14px">
+    <h3>No saved properties yet 😔</h3>
+    <p style="color:#666;margin:10px 0">Go to Home → tap <b>🤍 Save</b> on any card → it will appear here.</p>
+    <a href="index.html" style="display:inline-block;margin-top:8px;background:var(--orange);color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:700">Browse Properties →</a>
+  </div>
+
+  <!-- MY ENQUIRIES WITH STATUS - THIS IS THE NEW PART -->
+  <div style="margin-top:28px;background:#fff;padding:20px;border-radius:14px">
+    <h3>📩 My Enquiries</h3>
+    <p style="color:#666;font-size:13px;margin:6px 0">Here you can see which property you already contacted, with time + status.</p>
+    <p id="enqList" style="margin-top:10px;color:#444;line-height:2">Loading...</p>
+  </div>
+</div>
+
+<footer class="footer"><b>HomeNest</b><p>Buy • Rent • PG • Plots — Built with HTML, CSS & Vanilla JavaScript</p></footer>
+
+<script src="js/data.js"></script>
+<script>
+const favs = getFavs();
+const list = allList().filter(l => favs.includes(l.id));
+
+document.getElementById("savedCount").textContent = list.length + " saved properties";
+
+document.getElementById("savedGrid").innerHTML = list.map(l => `
+  <article class="card">
+    <img src="${l.images[0]}" onclick="location.href='property.html?id=${l.id}'" style="cursor:pointer">
+    <div class="card-body">
+      <div class="badges">${l.verified?'<span class="badge">✓ Verified</span>':''}<span class="badge orange">${l.mode==="rent"?"For Rent":"For Sale"}</span></div>
+      <h3>${l.title}</h3>
+      <p style="font-size:13px;color:#666">${l.locality}, ${l.city}</p>
+      <div class="price">${fmt(l.price,l.mode)} <small>₹${psf(l).toLocaleString("en-IN")} / sq.ft</small></div>
+      <div class="specs">${l.bhk?l.bhk+" BHK • ":""}${l.area} sq.ft • ${l.furnishing}</div>
+      <div class="card-actions" style="grid-template-columns:1fr 1fr">
+        <a class="btn-view" href="property.html?id=${l.id}">View Details →</a>
+        <button onclick="removeFav('${l.id}')">Remove ❌</button>
+      </div>
+    </div>
+  </article>
+`).join("");
+
+document.getElementById("savedEmpty").classList.toggle("hidden", list.length > 0);
+
+// Enquiries with STATUS - you will see Sent / Waiting
+const enqs = JSON.parse(localStorage.getItem("nest:enq") || "[]");
+document.getElementById("enqList").innerHTML = enqs.length
+  ? enqs.map(e => `✅ <b>${e.title || e.id}</b> — ${e.type || "Enquiry"} • <span style="background:#FFF1EB;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700">${e.status || "Sent — Waiting for owner"}</span> • ${new Date(e.at).toLocaleString("en-IN")}`).join("<br>")
+  : "No enquiries yet. Enquire from any property page.";
+
+function removeFav(id){
+  let f = getFavs().filter(x => x !== id);
+  localStorage.setItem("nest:favs", JSON.stringify(f));
+  location.reload();
+}
+</script>
+</body>
+</html>

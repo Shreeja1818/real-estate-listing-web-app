@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Property — HomeNest</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* PROFESSIONAL DETAIL PAGE - FIXED SPACING */
+.detail-wrap{max-width:1280px;margin:auto;padding:22px 16px 60px;display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+.detail-left{background:#fff;border-radius:16px;padding:24px}
+.detail-left .main{width:100%;height:440px;object-fit:cover;border-radius:12px}
+.thumbs{display:flex;gap:10px;margin:12px 0} .thumbs img{width:110px;height:75px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.thumbs img.active{border-color:var(--orange)}
+.detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.detail-grid div{background:#F7F8FA;padding:14px;border-radius:10px} .detail-grid b{display:block;font-size:12px;color:#888;text-transform:uppercase} .detail-grid span{display:block;font-size:15px;font-weight:700;margin-top:4px}
+
+/* ENQUIRY CARD - THIS IS THE FIX */
+.enquiry-card{background:#fff;border-radius:16px;padding:24px;position:sticky;top:80px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.enquiry-card h3{font-size:19px;margin-bottom:6px}
+.enquiry-card .prop-mini{font-size:13px;color:#666;line-height:1.5;margin-bottom:14px}
+.enquiry-card .status{font-size:13px;color:#666;margin-bottom:14px}
+.enquiry-card label{display:block !important;font-size:13px;font-weight:600;margin:14px 0 6px;color:#222}
+.enquiry-card input,.enquiry-card select,.enquiry-card textarea{display:block !important;width:100% !important;padding:13px !important;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#FBFBFC;box-sizing:border-box}
+.enquiry-card input:focus,.enquiry-card select:focus,.enquiry-card textarea:focus{outline:none;border-color:var(--orange);background:#fff}
+.enquiry-card .send-btn{width:100%;background:var(--orange);color:#fff;border:0;padding:14px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;margin-top:16px}
+.enquiry-card .small-note{font-size:12px;color:#888;line-height:1.5;margin-top:12px;text-align:center}
+.owner-box{margin-top:20px;padding-top:18px;border-top:1px solid #EEF1F5}
+.owner-box h4{margin-bottom:8px} .owner-box p{font-size:13px;color:#666}
+.owner-btns{display:flex;gap:10px;margin-top:12px} .owner-btns button{flex:1;padding:11px;border-radius:9px;cursor:pointer;font-weight:600;border:1px solid var(--line);background:#fff}
+.similar{max-width:1280px;margin:auto;padding:0 16px 50px} .sim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+@media(max-width:900px){.detail-wrap{grid-template-columns:1fr}.enquiry-card{position:static}.detail-grid{grid-template-columns:repeat(2,1fr)}.sim-grid{grid-template-columns:repeat(2,1fr)}.detail-left .main{height:280px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+<a class="logo" href="index.html">Home<span>Nest</span></a>
+<a href="index.html">Buy</a><a href="saved.html">❤️ Saved</a><a href="compare.html">⚖️ Compare</a>
+<div style="flex:1"></div><a href="add-property.html" class="post-btn">+ Post Property FREE</a>
+</div></header>
+
+<div class="detail-wrap">
+  <!-- LEFT -->
+  <div class="detail-left" id="detailLeft"></div>
+
+  <!-- RIGHT - ENQUIRY -->
+  <aside class="enquiry-card">
+    <h3>Enquire About This Property</h3>
+    <p class="prop-mini" id="enqProperty"></p>
+    <div class="status" id="enqStatus"></div>
+
+    <form id="enqForm">
+      <label>Your Name *</label>
+      <input required id="enqName" placeholder="e.g. Priya S">
+
+      <label>Mobile Number *</label>
+      <input required id="enqPhone" placeholder="10-digit mobile e.g. 9393893939" pattern="[0-9]{10}">
+
+      <label>Email *</label>
+      <input required type="email" id="enqEmail" placeholder="you@gmail.com">
+
+      <label>I want to</label>
+      <select id="enqType"><option>Schedule a Visit</option><option>Get Best Price</option><option>Check Availability</option><option>Ask Owner a Question</option></select>
+
+      <label>Message</label>
+      <textarea id="enqMsgInput" rows="3" placeholder="e.g. I want to visit tomorrow evening"></textarea>
+
+      <button class="send-btn" id="enqBtn" type="submit">Send Enquiry →</button>
+      <p class="small-note">Enquiry goes to owner via email.<br>You will also see it in My Enquiries.</p>
+    </form>
+
+    <div id="enqMsg"></div>
+    <p style="text-align:center;margin-top:10px"><a href="saved.html" style="color:var(--orange);font-weight:700;font-size:13px">View My Enquiries →</a></p>
+
+    <div class="owner-box">
+      <h4>Owner</h4>
+      <p id="ownerBox">Phone hidden for privacy</p>
+      <div class="owner-btns">
+        <button id="phoneBtn" onclick="showPhone()">📞 Show Phone</button>
+        <button id="favBtn" onclick="toggleFavDetail()">🤍 Save</button>
+      </div>
+    </div>
+
+    <div style="background:#FFF7ED;padding:14px;border-radius:10px;margin-top:18px">
+      <b style="font-size:14px">🏦 EMI Calculator</b>
+      <label>Loan Amount ₹</label><input type="number" id="loan" value="5000000">
+      <label>Interest Rate <span id="rateVal">8.5%</span></label><input type="range" id="rate" min="6" max="15" step="0.1" value="8.5">
+      <label>Years <span id="yearsVal">20 yrs</span></label><input type="range" id="years" min="5" max="30" value="20">
+      <p id="emiOut" style="font-weight:700;font-size:14px;margin-top:10px"></p>
+    </div>
+  </aside>
+</div>
+
+<div class="similar">
+  <h2>Similar Properties in same city</h2>
+  <div class="sim-grid" id="similar"></div>
+</div>
+
+<footer class="footer"><b>HomeNest</b><p>Buy • Rent • PG • Plots</p></footer>
+
+<script src="js/data.js"></script>
+<script src="js/detail.js"></script>
+</body>
+</html>
